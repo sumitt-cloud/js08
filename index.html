@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JOKE!</title>
+    <style>
+        body{background:rgba(216, 221, 83, 0.776);}
+        h1{
+            width:400px;height:100px;background:rgb(240, 221, 221);position:absolute;left:0px;top:0px;
+        }
+        #btn{position:absolute;top:400px;}
+        #punchline{position:absolute;top:300px;}
+        #setup{position:absolute;top:200px;}
+   
+    </style>
+</head>
+<body>
+    <h1>JOKE GENERATOR!</h1>
+    <h2 id="setup"></h2>
+    <mark id="punchline">punchline</mark>
+    <button id="btn">GENERATE!</button>
+    <script>
+        let ele = document.getElementById("btn")
+        let setup = document.getElementById("setup")
+        let punchline = document.getElementById("punchline")
+        function generatejoke(){
+            const data =  fetch("https://official-joke-api.appspot.com/random_joke")
+            console.log(data) // promise1
+            data.then(function(result){ // promise2
+                return result.json() // resolving promise1
+            }).then(function(response){//resolving proimise2
+                punchline.innerHTML = response.punchline
+                setup.innerHTML = response.setup
+                // console.log(response)
+            })
+            // promise chaining!........
+        }
+        ele.addEventListener("click",generatejoke)
+    </script>
+</body>
+</html>
